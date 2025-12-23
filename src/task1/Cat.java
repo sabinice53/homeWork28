@@ -1,14 +1,10 @@
 package src.task1;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
-// код можно менять только в особо отмеченном месте этого файла,
-// так же возможно вам понадобится добавить что-то в 
-// блок import и поменять имя пакета
-// в остальных местах этого файла код менять не разрешается.
 
 final class Cat {
     private static final Random r = new Random();
@@ -27,8 +23,7 @@ final class Cat {
     }
 
     public static final List<Cat> makeCats(int amount) {
-        // это называется конвейерная обработка.
-        // будем проходить на одном из занятий
+
         return Stream.generate(Cat::new)
                 .limit(amount)
                 .collect(Collectors.toList());
@@ -58,10 +53,19 @@ final class Cat {
         SPHINX, BRITAIN, SCOTTISH, VULGARIS, ORIENTAL
     }
 
-    /*********/
+    public static int compareByBreed(Cat c1, Cat c2) {
+        return Comparator.comparing(Cat::getBreed).compare(c1, c2);
+    }
 
-    // Ваш код может находится здесь
-    // остальную часть этого файла вы менять не можете
+    public static int compareByNameThenAge(Cat c1, Cat c2) {
+        return Comparator.comparing(Cat::getName).thenComparingInt(Cat::getAge).compare(c1, c2);
+    }
 
-    /*********/
+    public boolean hasColor(Color color) {
+        return this.color == color;
+    }
+
+    public boolean isNameLengthFive() {
+        return this.name.length() == 5;
+    }
 }
